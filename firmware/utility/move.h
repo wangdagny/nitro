@@ -5,8 +5,11 @@
 extern Servo motors[];
 
 void move(float centerSpeed, float speedDifference) {
-  motors[0].write(50 * centerSpeed + 1500);   // 1800
-  motors[1].write(50 * centerSpeed + 1500);   // 1800
-  motors[2].write(-50 * centerSpeed + 1500);  // 1200
-  motors[3].write(-50 * centerSpeed + 1500);  // 1200
+  float leftSpeed = centerSpeed + speedDifference / 2;
+  float rightSpeed = centerSpeed - speedDifference / 2;
+
+  motors[0].write(50 * leftSpeed + 1500);
+  motors[1].write(50 * leftSpeed + 1500);
+  motors[2].write(-50 * rightSpeed + 1500);
+  motors[3].write(-50 * rightSpeed + 1500);
 }
